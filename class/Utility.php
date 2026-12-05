@@ -41,7 +41,7 @@ class Utility
 
     use \Xoops\ModuleTools\Common\ServerStats; // getServerStats Trait
 
-    //use \Xoops\ModuleTools\Common\FilesManagement; // Files Management Trait
+    use \Xoops\ModuleTools\Common\FilesManagement; // Files Management Trait
 
     /**
      * @public function to convert float into string
