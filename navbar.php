@@ -104,7 +104,7 @@ if ($permissionsHandler->getPermAllocationsView()) {
     $nav_items2 = [];
     if ($permissionsHandler->getPermAllocationsSubmit()) {
         $nav_items2[] = ['href' => 'allocations.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>','label' => \_MD_WGSIMPLEACC_ALLOCATIONS_LIST, 'sub_items3' => []];
-        if ((bool)$helper->getConfig('use_cascadingacc')) {
+        if ($helper->getConfig('use_cascadingacc')) {
             $nav_items2[] = ['href' => 'allocations.php?op=compare_accounts', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
         }
         $nav_items2[] = ['href' => 'allocations.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_SUBMIT, 'sub_items3' => []];
@@ -117,7 +117,7 @@ if ($permissionsHandler->getPermAccountsView()) {
     $nav_items2 = [];
     if ($permissionsHandler->getPermAccountsSubmit()) {
         $nav_items2[] = ['href' => 'accounts.php?op=list', 'icon' => '<i class="fa fa-list-ol fa-fw fa-lg"></i>','label' => \_MD_WGSIMPLEACC_ACCOUNTS_LIST, 'sub_items3' => []];
-        if ((bool)$helper->getConfig('use_cascadingacc')) {
+        if ($helper->getConfig('use_cascadingacc')) {
             $nav_items2[] = ['href' => 'accounts.php?op=compare_alloc', 'icon' => '<i class="fa fa-link fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ALLOCATION_ACCOUNTS_COMPARE, 'sub_items3' => []];
         }
         $nav_items2[] = ['href' => 'accounts.php?op=new', 'icon' => '<i class="fa fa-plus-square fa-fw fa-lg"></i>', 'label' => \_MD_WGSIMPLEACC_ACCOUNT_SUBMIT, 'sub_items3' => []];

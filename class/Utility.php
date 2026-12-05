@@ -37,11 +37,11 @@ use XoopsModules\Wgsimpleacc\{Helper, Constants, Form\FormInline};
  */
 class Utility
 {
-    use Common\VersionChecks; //checkVerXoops, checkVerPhp Traits
+    use \Xoops\ModuleTools\Common\VersionChecks; //checkVerXoops, checkVerPhp Traits
 
-    use Common\ServerStats; // getServerStats Trait
+    use \Xoops\ModuleTools\Common\ServerStats; // getServerStats Trait
 
-    use Common\FilesManagement; // Files Management Trait
+    use \Xoops\ModuleTools\Common\FilesManagement; // Files Management Trait
 
     /**
      * @public function to convert float into string
