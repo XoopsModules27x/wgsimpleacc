@@ -109,7 +109,7 @@ class Allocations extends \XoopsObject
         } else {
             $form->addElement(new \XoopsFormRadioYN(\_MD_WGSIMPLEACC_ALLOCATION_ONLINE, 'all_online', $allOnline));
         }
-        if ((bool)$helper->getConfig('use_cascadingacc')) {
+        if ($helper->getConfig('use_cascadingacc')) {
             // Form Select allAccounts
             $accountsHandler = $helper->getHandler('Accounts');
             $allAccounts = $this->isNew() ? [] : \unserialize($this->getVar('all_accounts'), ['allowed_classes' => false]);

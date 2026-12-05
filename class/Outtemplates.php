@@ -191,13 +191,13 @@ class Outtemplates extends \XoopsObject
             default:
                 $typeText = '';
             break;
-            case Constants::OUTTEMPLATE_TYPE_FORM;
+            case Constants::OUTTEMPLATE_TYPE_FORM:
                 $typeText = _MD_WGSIMPLEACC_OUTTEMPLATE_TYPE_FORM;
             break;
-            case Constants::OUTTEMPLATE_TYPE_READY;
+            case Constants::OUTTEMPLATE_TYPE_READY:
                 $typeText = _MD_WGSIMPLEACC_OUTTEMPLATE_TYPE_READY;
             break;
-            case Constants::OUTTEMPLATE_TYPE_BROWSER;
+            case Constants::OUTTEMPLATE_TYPE_BROWSER:
                 $typeText = _MD_WGSIMPLEACC_OUTTEMPLATE_TYPE_BROWSER;
                 break;
         }

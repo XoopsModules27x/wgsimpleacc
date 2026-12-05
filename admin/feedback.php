@@ -21,13 +21,12 @@
 
 use Xmf\Module\Admin;
 use Xmf\Request;
-use XoopsModules\Wgsimpleacc\Common\ModuleFeedback;
 
 include_once __DIR__ . '/header.php';
 
 $adminObject = Admin::getInstance();
 
-$feedback = new ModuleFeedback();
+$feedback = new Xoops\ModuleTools\Common\ModuleFeedback();
 
 // It recovered the value of argument op in URL$
 $op                 = Request::getString('op', 'list');

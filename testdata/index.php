@@ -19,10 +19,7 @@ use Xmf\Module\Helper;
 use Xmf\Request;
 use Xmf\Yaml;
 use XoopsModules\Wgsimpleacc;
-use XoopsModules\Wgsimpleacc\{
-    Common,
-    Utility
-};
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__, 3) . '/include/cp_header.php';
 require \dirname(__DIR__) . '/preloads/autoloader.php';
@@ -45,6 +42,7 @@ switch ($op) {
             loadSampleData();
         } else {
             xoops_cp_header();
+            echo '<div style="margin:20px"></div>';
             xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', \constant('_CO_WGSIMPLEACC_ADD_SAMPLEDATA_OK'), \constant('_CO_WGSIMPLEACC_CONFIRM'));
             xoops_cp_footer();
         }
@@ -61,10 +59,11 @@ function loadSampleData()
     global $xoopsConfig;
 
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
-    $utility      = new Wgsimpleacc\Utility();
-    $configurator = new Common\Configurator();
+    $helper = Wgsimpleacc\Helper::getInstance();
+
+    $utility      = new Common\SysUtility();
+    $configurator = new Common\Configurator($helper->path());
 
     $tables = Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
 
@@ -101,8 +100,9 @@ function loadSampleData()
 function saveSampleData()
 {
     global $xoopsConfig;
-    
-    $configurator = new Common\Configurator();
+
+    $helper = Wgsimpleacc\Helper::getInstance();
+    $configurator = new Common\Configurator($helper->path());
 
     $moduleDirName      = \basename(\dirname(__DIR__));
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
@@ -111,10 +111,10 @@ function saveSampleData()
 
     $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
     if (!\file_exists($languageFolder . '/')) {
-       Utility::createFolder($languageFolder . '/');
+       Common\SysUtility::createFolder($languageFolder . '/');
     }
     $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
+    Common\SysUtility::createFolder($exportFolder);
 
     // save module tables
     foreach ($tables as $table) {
@@ -133,7 +133,7 @@ function saveSampleData()
         foreach (\array_keys($configurator->copyTestFolders) as $i) {
             $src  = $configurator->copyTestFolders[$i][1];
             $dest = $configurator->copyTestFolders[$i][0];
-            Utility::rcopy($src, $dest);
+            Common\SysUtility::rcopy($src, $dest);
         }
     }
     \redirect_header('../admin/index.php', 1, \constant('_CO_WGSIMPLEACC_SAVE_SAMPLEDATA_SUCCESS'));
@@ -142,7 +142,6 @@ function saveSampleData()
 function exportSchema()
 {
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     try {
         // TODO set exportSchema
